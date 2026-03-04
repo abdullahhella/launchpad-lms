@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= lang === 'ar' ? 'rtl' : 'ltr' %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= pageTitle %> | The Launchpad</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+<div class="app-layout">
+<main class="main-content">
+  <h1><%= lang === 'ar' ? 'دليل الموارد' : 'Resource Directory' %></h1>
+  <p style="color:var(--text-light);margin-bottom:32px"><%= lang === 'ar' ? 'جميع الموارد المجانية المستخدمة في البرنامج' : 'All free resources used throughout the program' %></p>
+  <div class="resource-grid">
+    <% RES.forEach(cat => { %>
+    <div class="resource-cat-card">
+      <h3><%- typeof cat.track === 'object' ? (cat.track[lang] || cat.track.en) : cat.track %></h3>
+      <ul class="resource-list">
+        <% cat.items.forEach(item => { %>
+          <li><a href="<%= item[1] %>" target="_blank"><%= item[0] %></a></li>
+        <% }); %>
+      </ul>
+    </div>
+    <% }); %>
+  </div>
+</main>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

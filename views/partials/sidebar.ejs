@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <div class="sidebar-header"><%= lang === 'ar' ? 'الأسابيع' : 'Weeks' %></div>
+  <div class="sidebar-weeks">
+    <% const phases = lang === 'ar'
+      ? ['الشهر 1', 'الشهر 2', 'الشهر 3', 'الشهر 4', 'الشهر 5', 'الشهر 6']
+      : ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6']; %>
+    <% for (let p = 0; p < 6; p++) { %>
+      <div class="sidebar-phase"><%= phases[p] %></div>
+      <% for (let w = p * 4 + 1; w <= p * 4 + 4; w++) { %>
+        <% const sw = sidebarWeeks.find(s => s.week === w); %>
+        <a href="/week/<%= w %>" class="sidebar-week<%= (typeof num !== 'undefined' && num === w) ? ' active' : '' %>">
+          <span class="week-num"><%= w %></span>
+          <span class="week-title"><%= sw ? sw.title : 'Week ' + w %></span>
+          <span class="week-dots">
+            <% for (let d = 0; d < 6; d++) { %>
+              <span class="dot<%= sw && d < sw.done ? ' done' : '' %>"></span>
+            <% } %>
+          </span>
+        </a>
+      <% } %>
+    <% } %>
+  </div>
+</aside>

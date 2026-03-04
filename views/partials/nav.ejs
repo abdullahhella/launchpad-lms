@@ -1,0 +1,31 @@
+<nav class="topbar">
+  <div class="topbar-left">
+    <a href="<%= user.role === 'admin' ? '/admin' : '/dashboard' %>" class="logo">
+      <span class="logo-icon">🚀</span>
+      <span class="logo-text">The Launchpad</span>
+    </a>
+  </div>
+  <div class="topbar-center">
+    <% if (user.role === 'admin') { %>
+      <a href="/admin" class="nav-link">Dashboard</a>
+    <% } else { %>
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <a href="/week/<%= typeof summary !== 'undefined' ? summary.currentWeek : 1 %>" class="nav-link">Curriculum</a>
+      <a href="/resources" class="nav-link">Resources</a>
+    <% } %>
+  </div>
+  <div class="topbar-right">
+    <% if (user.role !== 'admin') { %>
+    <div class="intensity-toggle" data-current="<%= user.intensity %>">
+      <button class="intensity-btn<%= user.intensity === 'light' ? ' active' : '' %>" data-val="light" title="10-15 hrs/week">Light</button>
+      <button class="intensity-btn<%= user.intensity === 'standard' ? ' active' : '' %>" data-val="standard" title="15-23 hrs/week">Standard</button>
+      <button class="intensity-btn<%= user.intensity === 'intensive' ? ' active' : '' %>" data-val="intensive" title="25+ hrs/week">Intensive</button>
+    </div>
+    <% } %>
+    <button class="lang-btn" data-lang="<%= lang === 'en' ? 'ar' : 'en' %>"><%= lang === 'en' ? 'العربية' : 'English' %></button>
+    <div class="user-menu">
+      <span class="user-name"><%= user.username %></span>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+  </div>
+</nav>

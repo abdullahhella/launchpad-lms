@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= lang === 'ar' ? 'rtl' : 'ltr' %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= pageTitle %> | The Launchpad</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('../partials/nav') %>
+<div class="app-layout">
+<main class="main-content">
+  <div class="admin-header">
+    <h1>🛡️ <%= lang === 'ar' ? 'لوحة الإدارة' : 'Admin Dashboard' %></h1>
+    <p><%= trainees.length %> <%= lang === 'ar' ? 'متدرب مسجل' : 'registered trainees' %></p>
+  </div>
+
+  <% if (trainees.length === 0) { %>
+    <div class="empty-state">
+      <p><%= lang === 'ar' ? 'لا يوجد متدربون بعد. شارك رابط التسجيل مع أبناء أخيك!' : 'No trainees yet. Share the signup link with your nephews!' %></p>
+      <code>http://localhost:3000/signup</code>
+    </div>
+  <% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th><%= lang === 'ar' ? 'المستخدم' : 'Username' %></th>
+          <th><%= lang === 'ar' ? 'البريد' : 'Email' %></th>
+          <th><%= lang === 'ar' ? 'التقدم' : 'Progress' %></th>
+          <th><%= lang === 'ar' ? 'المهام' : 'Tasks' %></th>
+          <th><%= lang === 'ar' ? 'الشدة' : 'Intensity' %></th>
+          <th><%= lang === 'ar' ? 'آخر نشاط' : 'Last Active' %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% trainees.forEach(tr => { %>
+        <tr>
+          <td><strong><%= tr.username %></strong></td>
+          <td><%= tr.email %></td>
+          <td>
+            <div class="mini-progress">
+              <div class="mini-bar" style="width:<%= tr.progress.percent %>%"></div>
+              <span><%= tr.progress.percent %>%</span>
+            </div>
+          </td>
+          <td><%= tr.progress.completed %>/<%= tr.progress.total %></td>
+          <td><span class="badge badge-<%= tr.intensity %>"><%= tr.intensity %></span></td>
+          <td><%= tr.progress.lastActivity ? new Date(tr.progress.lastActivity).toLocaleDateString() : '—' %></td>
+          <td><a href="/admin/trainee/<%= tr.id %>" class="btn btn-sm btn-primary"><%= lang === 'ar' ? 'التفاصيل' : 'Details' %></a></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</main>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

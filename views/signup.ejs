@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | The Launchpad</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">🚀</div>
+    <h1>Join The Launchpad</h1>
+    <p class="auth-subtitle">Start your 24-week journey</p>
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/signup">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus placeholder="Choose a username" minlength="3">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="At least 6 characters" minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="password_confirm">Confirm Password</label>
+        <input type="password" id="password_confirm" name="password_confirm" required placeholder="Repeat your password">
+      </div>
+      <div class="form-group">
+        <label>Weekly Intensity</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="intensity" value="light"> Light (10-15 hrs/week)</label>
+          <label class="radio-label"><input type="radio" name="intensity" value="standard" checked> Standard (15-23 hrs/week)</label>
+          <label class="radio-label"><input type="radio" name="intensity" value="intensive"> Intensive (25+ hrs/week)</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Language</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="lang" value="en" checked> English</label>
+          <label class="radio-label"><input type="radio" name="lang" value="ar"> العربية</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+    <p class="auth-link">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</div>
+</body>
+</html>

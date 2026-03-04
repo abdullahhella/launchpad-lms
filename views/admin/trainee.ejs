@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= lang === 'ar' ? 'rtl' : 'ltr' %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= pageTitle %> | The Launchpad</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('../partials/nav') %>
+<div class="app-layout">
+<main class="main-content">
+  <a href="/admin" class="back-link">← <%= lang === 'ar' ? 'العودة إلى لوحة الإدارة' : 'Back to Admin' %></a>
+
+  <div class="trainee-header">
+    <h1><%= trainee.username %></h1>
+    <div class="trainee-meta">
+      <span><%= trainee.email %></span>
+      <span class="badge badge-<%= trainee.intensity %>"><%= trainee.intensity %></span>
+      <span><%= lang === 'ar' ? 'انضم' : 'Joined' %>: <%= new Date(trainee.created_at).toLocaleDateString() %></span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row" style="margin-bottom:32px">
+    <div class="stat-card">
+      <div class="stat-big"><%= summary.percent %>%</div>
+      <div class="stat-label"><%= lang === 'ar' ? 'التقدم' : 'Progress' %></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-big"><%= summary.completed %></div>
+      <div class="stat-label"><%= lang === 'ar' ? 'مهام مكتملة' : 'Tasks Done' %></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-big"><%= summary.currentWeek %></div>
+      <div class="stat-label"><%= lang === 'ar' ? 'الأسبوع الحالي' : 'Current Week' %></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-big"><%= summary.streak %></div>
+      <div class="stat-label"><%= lang === 'ar' ? 'سلسلة' : 'Streak' %></div>
+    </div>
+  </div>
+
+  <!-- Week Grid -->
+  <h2><%= lang === 'ar' ? 'التقدم أسبوعاً بأسبوع' : 'Week-by-Week Progress' %></h2>
+  <div class="week-grid-admin">
+    <% weekGrid.forEach(w => { %>
+    <div class="week-grid-cell">
+      <div class="wgc-header">
+        <strong><%= lang === 'ar' ? 'الأسبوع' : 'Wk' %> <%= w.week %></strong>
+        <span class="wgc-count"><%= w.tracks.filter(t => t.done).length %>/6</span>
+      </div>
+      <div class="wgc-dots">
+        <% w.tracks.forEach(tr => { %>
+          <span class="wgc-dot<%= tr.done ? ' done' : '' %>" title="<%= tr.label %>"></span>
+        <% }); %>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+
+  <!-- Reflections -->
+  <% if (reflections.length > 0) { %>
+  <h2 style="margin-top:40px"><%= lang === 'ar' ? 'التأملات' : 'Reflections' %></h2>
+  <div class="reflections-list">
+    <% reflections.forEach(r => { %>
+    <div class="reflection-item">
+      <div class="reflection-meta">
+        <strong><%= lang === 'ar' ? 'الأسبوع' : 'Week' %> <%= r.week_number %></strong> · <%= r.track_name %>
+        <span class="reflection-date"><%= r.completed_at ? new Date(r.completed_at).toLocaleDateString() : '' %></span>
+      </div>
+      <p class="reflection-text"><%= r.reflection %></p>
+    </div>
+    <% }); %>
+  </div>
+  <% } %>
+
+</main>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>
